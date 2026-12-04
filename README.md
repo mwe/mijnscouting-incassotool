@@ -55,3 +55,19 @@ De build bundelt de browsercode, inclusief de Excel-parser, en kopieert `index.h
 - [styles.css](./styles.css): styling
 - [upload-icon.svg](./upload-icon.svg): uploadicoon
 - [build.js](./build.js): productiebuild
+
+
+## Headers
+
+| Header | Beschrijving |
+| --- | --- |
+| `X-Frame-Options: DENY` | Voorkomt dat de site in een frame of iframe wordt weergegeven. |
+| `X-Content-Type-Options: nosniff` | Voorkomt dat browsers het MIME-type van bestanden zelf proberen af te leiden. |
+| `Referrer-Policy: no-referrer` | Stuurt geen referrer-informatie mee bij navigatie naar andere pagina's. |
+| `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` | Dwingt HTTPS af voor twee jaar, ook voor subdomeinen. `preload` geeft aan dat de site geschikt is om voor opname in de HSTS-preloadlijst aan te melden. |
+| `Cross-Origin-Opener-Policy: same-origin` | Isoleert de site van pagina's met een andere origin in aparte browsercontexten. |
+| `Cross-Origin-Resource-Policy: same-origin` | Beperkt het laden van sitebronnen tot pagina's met dezelfde origin. |
+| `Cross-Origin-Embedder-Policy: require-corp` | Vereist dat ingesloten bronnen van andere origins expliciet toestemming geven om geladen te worden. |
+| `Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(),  encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), sync-xhr=(), usb=(), web-share=(), xr-spatial-tracking=()` | Schakelt de opgesomde browserfuncties uit voor de site. |
+| `Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests;` | Beperkt scripts, stijlen, afbeeldingen, fonts en verbindingen tot dezelfde origin, blokkeert onder meer objecten en frames, en upgradet onveilige verzoeken naar HTTPS. |
+
